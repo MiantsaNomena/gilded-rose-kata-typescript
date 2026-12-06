@@ -15,6 +15,7 @@
   "private": true,
   "devDependencies": {
     "@types/chai": "^4.2.22",
+    "@types/jest": "^30.0.0",
     "@types/mocha": "^10.0.1",
     "@types/node": "^22.20.7",
     "@vitest/coverage-istanbul": "^5.1.2",
