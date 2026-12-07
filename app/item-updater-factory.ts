@@ -2,8 +2,7 @@ import type { Item } from './gilded-rose';
 import type { ItemUpdater } from './item-updater';
 import { AgedBrieUpdater } from './aged-brie-updater';
 import { BackstagePassUpdater } from './backstage-pass-updater';
-import { ConjuredItemUpdater } from './conjured-item-updater';
-import { NormalItemUpdater } from './normal-item-updater';
+import { DegradingItemUpdater } from './degrading-item-updater';
 import { SulfurasUpdater } from './sulfuras-updater';
 
 const AGED_BRIE = 'Aged Brie';
@@ -12,9 +11,9 @@ const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
 const CONJURED_PREFIX = 'Conjured';
 
 export class ItemUpdaterFactory {
-  private readonly defaultUpdater: ItemUpdater = new NormalItemUpdater();
+  private readonly defaultUpdater: ItemUpdater = new DegradingItemUpdater(1);
 
-  private readonly conjuredUpdater: ItemUpdater = new ConjuredItemUpdater();
+  private readonly conjuredUpdater: ItemUpdater = new DegradingItemUpdater(2);
 
   private readonly updatersByName: { [name: string]: ItemUpdater } = {
     [AGED_BRIE]: new AgedBrieUpdater(),
