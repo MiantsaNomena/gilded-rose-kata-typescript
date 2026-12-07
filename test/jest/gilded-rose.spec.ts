@@ -150,4 +150,22 @@ describe('Gilded Rose', () => {
       expect(() => new GildedRose([]).updateQuality()).not.toThrow();
     });
   });
+
+  describe('invalid input', () => {
+    it('rejects a null inventory at construction', () => {
+      expect(() => new GildedRose(null as any)).toThrow(TypeError);
+    });
+
+    it('rejects a null item', () => {
+      const app = new GildedRose([null as any]);
+
+      expect(() => app.updateQuality()).toThrow(TypeError);
+    });
+
+    it('rejects an item without a name', () => {
+      const app = new GildedRose([new Item(null as any, 5, 10)]);
+
+      expect(() => app.updateQuality()).toThrow(TypeError);
+    });
+  });
 });

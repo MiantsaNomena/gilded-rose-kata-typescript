@@ -22,6 +22,14 @@ export class ItemUpdaterFactory {
   };
 
   updaterFor(item: Item): ItemUpdater {
+    if (item === null || item === undefined) {
+      throw new TypeError('item must not be null');
+    }
+
+    if (item.name === null || item.name === undefined) {
+      throw new TypeError('item name must not be null');
+    }
+
     const updater = this.updatersByName[item.name];
     if (updater !== undefined) {
       return updater;

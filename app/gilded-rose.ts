@@ -18,6 +18,10 @@ export class GildedRose {
   private readonly updaterFactory = new ItemUpdaterFactory();
 
   constructor(items = [] as Array<Item>) {
+    if (items === null || items === undefined) {
+      throw new TypeError('items must not be null');
+    }
+
     this.items = items;
   }
 
